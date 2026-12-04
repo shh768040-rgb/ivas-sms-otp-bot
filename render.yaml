@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ivas-telegram-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 30
+    envVars:
+      - key: IVAS_WEBHOOK_SECRET
+        sync: false
+      - key: TG_TOKEN
+        sync: false
+      - key: TG_CHAT
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
